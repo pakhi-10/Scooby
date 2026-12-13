@@ -2339,14 +2339,17 @@
 							>
 						</div>
 					{/if}
-					<div class="course-modal-item">
-						<span class="modal-label">Open as UWE</span>
-						<span class="modal-value"
-							>{hasOpenSection(detailBase)
-								? "Yes"
-								: "No"}</span
-						>
-					</div>
+					<!-- A CCC is common core, open to everyone, never a UWE -->
+					{#if !detailBase.toUpperCase().startsWith("CCC")}
+						<div class="course-modal-item">
+							<span class="modal-label">Open as UWE</span>
+							<span class="modal-value"
+								>{hasOpenSection(detailBase)
+									? "Yes"
+									: "No"}</span
+							>
+						</div>
+					{/if}
 					{#if detailBatches.length}
 						<div class="course-modal-item wide">
 							<span class="modal-label">Runs for</span>
