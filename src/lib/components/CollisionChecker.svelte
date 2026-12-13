@@ -2340,14 +2340,25 @@
 							>
 						</div>
 					{/if}
-					<!-- A CCC is common core, open to everyone, never a UWE -->
+					<!-- What the sheet's Open as UWE column says, not whether
+					     you can add it (your own core always can). A CCC is
+					     common core, open to everyone, never a UWE. -->
 					{#if !detailBase.toUpperCase().startsWith("CCC")}
+						{@const uwe = $allCourses
+							.filter(
+								(c) =>
+									getBaseCourseCode(c.courseCode) ===
+									detailBase,
+							)
+							.map((c) => !!c.openAsUWE)}
 						<div class="course-modal-item">
 							<span class="modal-label">Open as UWE</span>
 							<span class="modal-value"
-								>{hasOpenSection(detailBase)
+								>{uwe.every(Boolean)
 									? "Yes"
-									: "No"}</span
+									: uwe.some(Boolean)
+										? "Some sections"
+										: "No"}</span
 							>
 						</div>
 					{/if}
