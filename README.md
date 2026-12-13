@@ -34,6 +34,9 @@ Timetable data is bundled from `src/lib/data/`, not fetched at runtime:
 - `Spring 2027 Timetable-draft.xlsx` — the current timetable (the ERP
   export), served by `/api/timetable`. `parseExcelFile` reads either this
   layout or the Monsoon 2026 one, told apart by the header row.
+- `courseTitles.json` — full course names, keyed by course code. The ERP
+  export cuts names off at about 30 characters; a name listed here replaces
+  the sheet's.
 - `tt.json` — the Monsoon 2026 timetable, still served at
   `/api/timetable?semester=monsoon26` for the exam page's end-sem import.
 - `mid-sem-2026-spring/*.xlsx` — exam timetable, served by `/api/midsem`.

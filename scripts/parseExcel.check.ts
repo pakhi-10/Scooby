@@ -47,6 +47,9 @@ assert.deepStrictEqual(rows('BIO1002-LEC1').map((c) => c.day), ['Tue', 'Thu']);
 assert.ok(spring.every((c) => !c.startTime || !c.endTime || timeToMins(c.startTime!) < timeToMins(c.endTime!)), 'start after end');
 assert.equal(rows('ART342-PRAC1')[0].startTime, '3:30 PM'); // sheet says 3:30 AM
 assert.equal(rows('MAT424-LEC1')[0].endTime, '10:00 AM'); // sheet says 10:00 PM
+// cut-off names come back from courseTitles.json
+assert.equal(rows('CCC359-LEC1')[0].courseName, 'Mental Health Beyond the Individual');
+assert.equal(rows('BIO1002-LEC1')[0].courseName, 'Introduction to scientific literature');
 // faculty without ERP ids or line breaks
 assert.equal(rows('BIO1003-LEC1')[0].faculty, 'Ashutosh Singh');
 

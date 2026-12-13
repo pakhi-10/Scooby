@@ -1748,6 +1748,7 @@
 												<div
 													class="course-block"
 													class:added={block.isAdded}
+													title={block.course.courseName}
 												style="top: {top}%; height: {height}%; min-height: 45px; left: calc({(100 /
 													block.cols) *
 													block.col}% + 2px); width: calc({100 / block.cols}% - 4px); --accent: {courseAccent(
@@ -4192,9 +4193,7 @@
 	}
 
 	.colour-item-info .muted {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
+		overflow-wrap: anywhere;
 	}
 
 	/* The swatch IS the picker: it shows the course's real current colour
@@ -4377,12 +4376,11 @@
 		text-transform: uppercase;
 	}
 
+	/* wraps rather than cutting the name off */
 	.course-list-name {
 		font-size: 0.85rem;
 		color: #ccc;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+		overflow-wrap: anywhere;
 	}
 
 	.course-list-actions {

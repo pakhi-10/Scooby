@@ -1,6 +1,7 @@
 import * as XLSX from 'xlsx';
 import type { Course } from './types.ts';
 import { expandBatchCodes, minutesToTime, programmeOf, timeToMinutes } from './types.ts';
+import fullTitles from './data/courseTitles.json' with { type: 'json' };
 
 // Most time cells format as "10:10 AM", a few as 24h "13:00:00". One shape out.
 const clock = (raw: string) => (raw ? minutesToTime(timeToMinutes(raw)) : '');
@@ -122,6 +123,7 @@ function erpRows(rows: Row[]): Course[] {
         // (a TUT1 under its LEC1).
         if (!code && !name) ({ code, name } = prev);
         prev = { code, name };
+        name = fullTitleOf(aliases.length ? aliases : [code]) ?? name;
 
         const majorCol = get(row, 'Major').toUpperCase();
         const type =
@@ -172,6 +174,12 @@ function erpRows(rows: Row[]): Course[] {
 // "ISM101 cross-list with DOM2001 L2" -> "ISM101": the code is the first word,
 // and a "-" anywhere in it would be read as the section separator.
 const courseCodeOf = (raw: string) => (raw.split(' ')[0] ?? '').toUpperCase();
+
+// The export cuts names off at about 30 characters ("Mental Health Beyond
+// the Indiv"); data/courseTitles.json has the full name where we know it.
+const titles = fullTitles as Record<string, string>;
+const fullTitleOf = (aliases: string[]) =>
+    aliases.map((a) => titles[a]).find((t) => typeof t === 'string' && t.trim());
 
 // "ECE2009/ECE303" -> ["ECE2009", "ECE303"]
 const aliasesOf = (raw: string) => courseCodeOf(raw).split('/').filter(Boolean);

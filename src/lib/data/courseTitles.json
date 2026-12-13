@@ -1,0 +1,5 @@
+{
+	"_note": "Full course names where the ERP export cuts them off at ~30 characters. Keyed by any one course code (an alias works too). Add a line to fix another.",
+	"BIO1002": "Introduction to scientific literature",
+	"CCC359": "Mental Health Beyond the Individual"
+}
