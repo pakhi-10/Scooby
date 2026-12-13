@@ -50,14 +50,15 @@
 		// },
 		// Campus Map lives on its own site, so it gets the banner above the grid
 		// rather than a card in it.
-		{
-			title: "Minors",
-			description:
-				"All the undergrad minors, with their core courses, elective baskets and credit requirements. Old curriculum too.",
-			href: "/minors",
-			icon: "minor",
-			tag: "Academics",
-		},
+		// Under maintenance — /minors shows a notice until this comes back.
+		// {
+		// 	title: "Minors",
+		// 	description:
+		// 		"All the undergrad minors, with their core courses, elective baskets and credit requirements. Old curriculum too.",
+		// 	href: "/minors",
+		// 	icon: "minor",
+		// 	tag: "Academics",
+		// },
 		{
 			title: "Exam Timetable",
 			description:
