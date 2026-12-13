@@ -2339,14 +2339,6 @@
 							>
 						</div>
 					{/if}
-					{#if selectedCourseDetails.term}
-						<div class="course-modal-item">
-							<span class="modal-label">Term</span>
-							<span class="modal-value"
-								>{selectedCourseDetails.term}</span
-							>
-						</div>
-					{/if}
 					<div class="course-modal-item">
 						<span class="modal-label">Open as UWE</span>
 						<span class="modal-value"
